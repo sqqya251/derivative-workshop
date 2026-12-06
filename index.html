@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>导数工坊 · 导数的运算｜AI＋高数 闯关小游戏</title>
+<meta name="description" content="导数工坊：围绕「导数的运算」这一个知识点设计的网页闯关小游戏。五道工序，从基本公式到链式法则，答错当场看解析。纯静态、零安装、断网可玩。">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d95d18'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23fffdf8' font-family='Georgia,serif'%3Ef%E2%80%B2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="导数工坊 首页">
+      <span class="brand-mark" aria-hidden="true">f′</span>
+      <span class="brand-txt"><b>导数工坊</b><i>DERIVATIVE WORKSHOP</i></span>
+    </a>
+    <nav class="nav" aria-label="站内导航">
+      <a href="#knowledge">知识点</a>
+      <a href="#levels">五道工序</a>
+      <a href="#how">怎么玩</a>
+      <a href="#about">作品信息</a>
+    </nav>
+    <button class="btn btn-primary btn-sm" type="button" data-start>开始闯关</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================ 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>AI ＋ 高数 · 知识闯关</p>
+        <h1>导数<span class="h1-accent">工坊</span></h1>
+        <p class="hero-sub">一个知识点，五道工序：<b>导数的运算</b></p>
+        <p class="hero-lead">公式、加减、乘积、商、链式——五种法则拆成五道工序。每关只练一个动作，答错当场讲清为什么；五关走完，拿到任何函数都知道先从哪儿下手。</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" type="button" data-start>进入工坊</button>
+          <a class="btn btn-ghost btn-lg" href="#how">先看怎么玩</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>5</b><span>道工序</span></li>
+          <li><b>22</b><span>道练习</span></li>
+          <li><b>≈8′</b><span>一局时长</span></li>
+          <li><b>1</b><span>个知识点</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <div class="bp" aria-hidden="true">
+          <div class="bp-head">
+            <span>工序 02 · 流水线</span>
+            <span class="bp-tag">逐项加工</span>
+          </div>
+          <div class="bp-line">
+            <span class="bp-lab">输入</span>
+            <p class="m">f(x) = 3x<sup>3</sup> − 2x<sup>2</sup> + 5x − 7</p>
+          </div>
+          <div class="bp-grid">
+            <div class="bp-cell is-in">3x<sup>3</sup></div>
+            <div class="bp-cell is-in">−2x<sup>2</sup></div>
+            <div class="bp-cell is-in">5x</div>
+            <div class="bp-cell is-in">−7</div>
+            <div class="bp-arrow">↓</div>
+            <div class="bp-arrow">↓</div>
+            <div class="bp-arrow">↓</div>
+            <div class="bp-arrow">↓</div>
+            <div class="bp-cell is-out">9x<sup>2</sup></div>
+            <div class="bp-cell is-out">−4x</div>
+            <div class="bp-cell is-out">5</div>
+            <div class="bp-cell is-out">0</div>
+          </div>
+          <div class="bp-line bp-line-out">
+            <span class="bp-lab">输出</span>
+            <p class="m">f′(x) = 9x<sup>2</sup> − 4x + 5</p>
+          </div>
+        </div>
+        <p class="hero-art-cap">常数项求导归零，所以最后的 −7 消失了。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 原理三联 -->
+  <section class="band">
+    <div class="wrap band-in">
+      <p class="band-kicker">THE ONE IDEA</p>
+      <h2 class="band-title">求导不是背公式，<br>是照着工序加工。</h2>
+      <div class="band-grid">
+        <article class="band-card">
+          <span class="band-no">01</span>
+          <h3>认结构</h3>
+          <p>先看它是什么形状：单项式、加减、乘积、商，还是一层套一层的复合函数。</p>
+        </article>
+        <article class="band-card">
+          <span class="band-no">02</span>
+          <h3>套法则</h3>
+          <p>结构决定用哪条法则。用错了法则，算得再仔细也是错的。</p>
+        </article>
+        <article class="band-card">
+          <span class="band-no">03</span>
+          <h3>化简合并</h3>
+          <p>逐项算完再合并，把常数项、同类项收拾干净，答案才算落地。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 知识点 -->
+  <section class="section" id="knowledge">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-kicker">KNOWLEDGE POINT</p>
+        <h2 class="sec-title">只练一个知识点：导数的运算</h2>
+        <p class="sec-lead">整份作品只围绕这一件事展开，不掺极限定义、不掺单调性。五张卡片就是全部的武器库——五道工序，每一关只练其中一张。</p>
+      </header>
+      <div class="rules" id="ruleGrid"></div>
+      <p class="rules-foot">
+        <span class="mark">!</span>
+        三条最容易掉进去的坑：<b>(uv)′ ≠ u′v′</b>、<b>商的导数分母要平方</b>、<b>复合函数别忘乘内层导数</b>。这三条会在第 3、4 关被反复点名。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 关卡 -->
+  <section class="section section-alt" id="levels">
+    <div class="wrap">
+      <header class="sec-head sec-head-row">
+        <div>
+          <p class="sec-kicker">FIVE STEPS</p>
+          <h2 class="sec-title">五道工序，一关一个动作</h2>
+          <p class="sec-lead">从认公式到写切线方程，难度一级一级往上走。上一关通关才会解锁下一关。</p>
+        </div>
+        <div class="map-meter">
+          <p><b id="mapStars">0</b><span>/ 15 星</span></p>
+          <div class="meter"><i id="mapBar"></i></div>
+          <button class="link-btn" type="button" data-reset>重置进度</button>
+        </div>
+      </header>
+      <ol class="levels" id="levelGrid"></ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ 怎么玩 -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-kicker">HOW TO PLAY</p>
+        <h2 class="sec-title">三步上手，不用注册</h2>
+        <p class="sec-lead">打开网页就能玩，手机、电脑、教室投影都一样。键盘 1–4 直接选答案，回车确认。</p>
+      </header>
+      <div class="how">
+        <article class="how-item">
+          <span class="how-no">01</span>
+          <h3>读结构</h3>
+          <p>每题只考一个动作。先看清它属于哪类法则：是单项、加减，还是乘积、商、复合？</p>
+        </article>
+        <article class="how-item">
+          <span class="how-no">02</span>
+          <h3>选答案</h3>
+          <p>鼠标点选，或者按键盘 1–4。第一关是配对：点一张左牌，再点一张右牌。</p>
+        </article>
+        <article class="how-item">
+          <span class="how-no">03</span>
+          <h3>看解析</h3>
+          <p>答对答错都有解析。错题会把“坑”单独指出来——为什么这样算不对，比答案本身更重要。</p>
+        </article>
+      </div>
+      <div class="classroom">
+        <h3>课堂用法</h3>
+        <ul>
+          <li>投屏演示：首页点“进入工坊”，按 <b>1–4</b> 作答，适合讲评时全班一起喊答案。</li>
+          <li>跳关讲解：网址后面加 <b>?level=3</b>，直接从「积商台」开始，方便对应教材进度。</li>
+          <li>课后自测：把链接发到班级群，学生自己闯，星级和进度存在本机浏览器里。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 作品信息 -->
+  <section class="section section-alt" id="about">
+    <div class="wrap about">
+      <header class="sec-head">
+        <p class="sec-kicker">ABOUT</p>
+        <h2 class="sec-title">作品信息</h2>
+      </header>
+      <div class="about-grid">
+        <div class="about-main">
+          <dl class="facts">
+            <div><dt>作品名称</dt><dd>导数工坊 · 导数的运算</dd></div>
+            <div><dt>对应知识点</dt><dd>导数的运算（基本公式 · 线性法则 · 乘积与商 · 链式法则 · 切线应用）</dd></div>
+            <div><dt>作品形式</dt><dd>网页版闯关小游戏，单一知识点独立设计</dd></div>
+            <div><dt>适用对象</dt><dd>高职 / 本科一年级《高等数学》学习者，课堂投屏或课后自测</dd></div>
+            <div><dt>一局时长</dt><dd>约 8 分钟（5 关、22 道练习）</dd></div>
+            <div><dt>技术说明</dt><dd>纯静态 HTML / CSS / JavaScript，无框架、无 CDN、无在线字体，断网也能玩</dd></div>
+          </dl>
+
+          <div class="design">
+            <h3>设计思路</h3>
+            <ul>
+              <li><b>一个知识点做透。</b>五关全部服务于“导数的运算”，不混入极限定义与单调性，保证单一知识点、独立闯关。</li>
+              <li><b>一关只练一个动作。</b>认公式 → 逐项求导 → 乘积与商 → 链式法则 → 切线应用，动作不重复，难度不跳跃。</li>
+              <li><b>错也讲清楚。</b>每道题答错都给出正确项和解析，并把高频错误（u′v′、分母不平方、漏乘内层导数）单独点破。</li>
+              <li><b>课堂友好。</b>无需登录与安装，键盘可作答，支持 ?level=3 直接从某一关开始，教室网络不稳也能离线运行。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="ai-note">
+          <h3>AI 使用说明</h3>
+          <dl>
+            <div><dt>使用工具</dt><dd>DeepSeek 系列大语言模型（DeepSeek Harness 编码助手）</dd></div>
+            <div><dt>辅助环节</dt><dd>选题构思、五关脚本与题干撰写、界面结构与样式、代码实现与自测</dd></div>
+            <div><dt>人工审核</dt><dd>全部数学内容——导数公式、答案与干扰项、解析文字——由作者逐题核对</dd></div>
+            <div><dt>责任声明</dt><dd>作品由作者独立完成并署名，AI 仅作为辅助工具，作者承担全部责任</dd></div>
+          </dl>
+          <p class="ai-note-foot">全部公式与答案在交付前用脚本逐题校验通过。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand">f′　导数工坊</p>
+    <p class="foot-line">「AI ＋ 高数」闯关游戏教学设计作品征集 · 单一知识点独立设计 · 个人参与</p>
+    <p class="foot-line foot-author" id="authorLine">作者：<b>〔待填写姓名〕</b>　班级：<b>〔待填写班级〕</b>　学号：<b>〔待填写学号〕</b></p>
+    <p class="foot-copy">© <span id="year">2026</span> 导数工坊 · 导数的运算</p>
+  </div>
+</footer>
+
+<!-- ================================================================ 游戏层 -->
+<div class="game" id="game" role="dialog" aria-label="导数工坊 闯关" hidden>
+  <div class="game-top">
+    <div class="wrap game-top-in">
+      <div class="g-brand">
+        <span class="g-no" id="gNo">01</span>
+        <span class="g-name" id="gName">公式墙</span>
+        <span class="g-chip" id="gChip">配对</span>
+      </div>
+      <div class="g-stats">
+        <span><i>进度</i><b id="gProg">0/6</b></span>
+        <span><i>积分</i><b id="gScore">0</b></span>
+        <span><i>连击</i><b id="gCombo">×1</b></span>
+      </div>
+      <button class="btn btn-quiet btn-sm" id="gExit" type="button">退出</button>
+    </div>
+    <div class="g-bar"><i id="gBarFill"></i></div>
+  </div>
+
+  <div class="game-main">
+    <div class="wrap">
+
+      <!-- 关卡说明 -->
+      <section class="g-panel" id="pIntro" hidden>
+        <p class="g-kicker" id="iKicker">工序 01</p>
+        <h2 class="g-h2" id="iTitle">公式墙</h2>
+        <p class="g-goal"><span>目标</span><b id="iGoal"></b></p>
+        <p class="g-brief" id="iBrief"></p>
+        <div class="g-mission"><span>为什么练这个</span><p id="iMission"></p></div>
+        <div class="g-actions">
+          <button class="btn btn-primary btn-lg" id="iStart" type="button">开工</button>
+        </div>
+      </section>
+
+      <!-- 答题 -->
+      <section class="g-panel g-play" id="pPlay" hidden>
+        <p class="q-tag" id="qTag">① 三次项</p>
+        <div class="q-body" id="qBody"></div>
+
+        <div class="build" id="build" hidden>
+          <p class="build-cap">工序记录</p>
+          <ol class="build-list" id="buildList"></ol>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="match" id="match" hidden>
+          <div class="match-col">
+            <p class="match-cap">函数</p>
+            <div class="match-list" id="matchLeft"></div>
+          </div>
+          <div class="match-mid" aria-hidden="true">→</div>
+          <div class="match-col">
+            <p class="match-cap">它的导数</p>
+            <div class="match-list" id="matchRight"></div>
+          </div>
+        </div>
+        <p class="match-msg" id="matchMsg" aria-live="polite" hidden></p>
+
+        <div class="feedback" id="feedback" aria-live="polite" hidden>
+          <p class="fb-title" id="fbTitle"></p>
+          <p class="fb-why" id="fbWhy"></p>
+          <button class="btn btn-primary" id="fbNext" type="button">继续</button>
+        </div>
+      </section>
+
+      <!-- 关卡完成 -->
+      <section class="g-panel" id="pDone" hidden>
+        <p class="g-kicker" id="dKicker">工序 01 完成</p>
+        <h2 class="g-h2" id="dTitle">公式墙 · 完成</h2>
+        <p class="d-stars" id="dStars" aria-label="本关星级"></p>
+        <dl class="d-nums">
+          <div><dt>本关积分</dt><dd id="dScore">0</dd></div>
+          <div><dt>失误次数</dt><dd id="dMiss">0</dd></div>
+          <div><dt>累计星级</dt><dd id="dTotalStars">0</dd></div>
+        </dl>
+        <div class="kcard">
+          <p class="kcard-cap">工序卡 · 带走这一条</p>
+          <h3 id="dCardTitle"></h3>
+          <ul id="dCardItems"></ul>
+          <p class="kcard-tip" id="dCardTip"></p>
+        </div>
+        <div class="g-actions">
+          <button class="btn btn-primary btn-lg" id="dNext" type="button">下一道工序</button>
+        </div>
+      </section>
+
+      <!-- 通关总结 -->
+      <section class="g-panel g-final" id="pFinal" hidden>
+        <p class="g-kicker">全部工序完成</p>
+        <h2 class="g-h2">通关</h2>
+        <div class="rank">
+          <p class="rank-cap">你的称号</p>
+          <p class="rank-title" id="fRank">总工程师</p>
+          <p class="rank-note" id="fNote"></p>
+        </div>
+        <dl class="d-nums d-nums-4">
+          <div><dt>总星级</dt><dd id="fStars">0</dd></div>
+          <div><dt>总积分</dt><dd id="fScore">0</dd></div>
+          <div><dt>失误</dt><dd id="fMiss">0</dd></div>
+          <div><dt>用时</dt><dd id="fTime">0′</dd></div>
+        </dl>
+        <div class="f-levels" id="fLevels"></div>
+        <div class="g-actions">
+          <button class="btn btn-primary" id="fAgain" type="button">再来一遍</button>
+          <button class="btn btn-ghost" id="fBack" type="button">回到首页</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <p class="noscript">这个闯关游戏需要开启 JavaScript 才能运行。</p>
+</noscript>
+
+<script src="assets/levels.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/game.js"></script>
+</body>
+</html>

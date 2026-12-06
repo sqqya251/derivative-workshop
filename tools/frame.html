@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视口预览</title>
+<style>
+  html, body { margin: 0; background: #d9d4c6; }
+  body { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+  iframe { border: 0; display: block; background: #f7f4ec; }
+</style>
+</head>
+<body>
+<script>
+  // 用途：在没有设备模拟的情况下，用 iframe 造一个精确宽度的视口来检查响应式排版
+  // 用法：tools/frame.html?w=390&h=844&q=shot%3Dplay%26lv%3D4
+  var p = new URLSearchParams(location.search);
+  var w = parseInt(p.get('w') || '390', 10);
+  var h = parseInt(p.get('h') || '844', 10);
+  var q = p.get('q') || '';
+
+  var f = document.createElement('iframe');
+  f.width = w;
+  f.height = h;
+  f.src = '../index.html' + (q ? '?' + q : '');
+  f.title = '预览';
+  document.body.appendChild(f);
+</script>
+</body>
+</html>

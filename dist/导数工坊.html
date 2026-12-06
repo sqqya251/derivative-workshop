@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>导数工坊 · 导数的运算｜AI＋高数 闯关小游戏</title>
+<meta name="description" content="导数工坊：围绕「导数的运算」这一个知识点设计的网页闯关小游戏。五道工序，从基本公式到链式法则，答错当场看解析。纯静态、零安装、断网可玩。">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d95d18'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23fffdf8' font-family='Georgia,serif'%3Ef%E2%80%B2%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   导数工坊 · 样式
+   浅色"图纸 / 工坊"视觉：米白纸面 + 细网格 + 墨蓝字 + 橙红主色
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 变量 */
+:root {
+  --paper: #f7f4ec;
+  --paper-2: #f1ece0;
+  --card: #fffdf9;
+  --ink: #1b2230;
+  --ink-2: #3c4557;
+  --ink-3: #6d7686;
+  --ink-4: #9aa2ae;
+  --line: #e4ddcc;
+  --line-2: #ece6d7;
+  --blue: #1f5fbf;
+  --blue-soft: #edf3fd;
+  --orange: #d0551a;
+  --orange-2: #b8470f;
+  --orange-soft: #fbeee3;
+  --green: #0d7355;
+  --green-soft: #e8f5ef;
+  --red: #b93a2b;
+  --red-soft: #fbeeec;
+  --gold: #a97a12;
+  --serif: "Cambria", "Georgia", "Songti SC", "SimSun", "Times New Roman", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  --r: 16px;
+  --shadow-sm: 0 1px 2px rgba(27, 34, 48, .05);
+  --shadow: 0 1px 2px rgba(27, 34, 48, .05), 0 18px 44px -30px rgba(27, 34, 48, .55);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(27, 34, 48, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 34, 48, .035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll { overflow: hidden; }
+
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+p { margin: 0; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+li { list-style: none; }
+b, strong { font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+code { font-family: var(--mono); font-size: .92em; }
+
+sup { font-size: .62em; vertical-align: super; line-height: 0; }
+sub { font-size: .62em; vertical-align: sub; line-height: 0; }
+
+.m {
+  font-family: var(--serif);
+  letter-spacing: .01em;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 0;
+  z-index: 200;
+}
+.skip:focus { left: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 600;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--orange);
+  color: #fffaf3;
+  box-shadow: 0 8px 20px -10px rgba(208, 85, 26, .8);
+}
+.btn-primary:hover { background: var(--orange-2); }
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+.btn-ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+
+.btn-quiet {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-3);
+}
+.btn-quiet:hover { color: var(--ink); border-color: var(--ink-4); }
+
+.btn-sm { padding: 9px 16px; font-size: 14px; }
+.btn-lg { padding: 14px 28px; font-size: 16.5px; }
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--orange); }
+
+/* ---------------------------------------------------------------- 顶栏 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(247, 244, 236, .86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 68px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-right: auto;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: #fdf7e9;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-style: italic;
+}
+.brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-txt b { font-size: 16.5px; letter-spacing: .02em; }
+.brand-txt i {
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: .2em;
+  color: var(--ink-4);
+  font-family: var(--mono);
+}
+
+.nav { display: flex; gap: 26px; }
+.nav a {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+.nav a:hover { color: var(--ink); border-color: var(--orange); }
+
+/* ---------------------------------------------------------------- 首屏 */
+.hero { padding: 64px 0 76px; }
+.hero-in {
+  display: grid;
+  grid-template-columns: 1.02fr .98fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  letter-spacing: .16em;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px 6px 11px;
+  background: var(--card);
+}
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-soft);
+}
+
+.hero h1 {
+  margin: 22px 0 0;
+  font-size: clamp(52px, 7.4vw, 88px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: .98;
+}
+.h1-accent {
+  color: var(--orange);
+  position: relative;
+}
+.h1-accent::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: .06em;
+  height: .09em;
+  background: var(--orange);
+  opacity: .22;
+  border-radius: 2px;
+}
+
+.hero-sub {
+  margin-top: 20px;
+  font-size: 20px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.hero-sub b { color: var(--ink); border-bottom: 2px solid var(--orange); padding-bottom: 1px; }
+
+.hero-lead {
+  margin-top: 18px;
+  max-width: 33em;
+  color: var(--ink-3);
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+
+.hero-cta { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+
+.hero-stats {
+  display: flex;
+  gap: 0;
+  margin-top: 38px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.hero-stats li {
+  flex: 1;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+.hero-stats li:last-child { border: 0; }
+.hero-stats b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.hero-stats span { font-size: 12.5px; color: var(--ink-3); letter-spacing: .04em; }
+
+/* ---------------------------------------------------------------- 首屏图纸 */
+.hero-art { position: relative; }
+.bp {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 22px 22px 20px;
+  overflow: hidden;
+}
+.bp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(31, 95, 191, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 95, 191, .05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+.bp > * { position: relative; }
+
+.bp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+.bp-tag {
+  color: var(--orange);
+  background: var(--orange-soft);
+  border-radius: 4px;
+  padding: 2px 8px;
+  letter-spacing: .06em;
+}
+
+.bp-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.bp-lab {
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.bp-line .m { font-size: 17px; color: var(--ink); }
+
+.bp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.bp-cell {
+  text-align: center;
+  padding: 9px 4px;
+  border-radius: 8px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+}
+.bp-cell.is-in { color: var(--ink-2); }
+.bp-cell.is-out {
+  color: var(--green);
+  background: var(--green-soft);
+  border-color: transparent;
+  font-weight: 700;
+}
+.bp-arrow {
+  text-align: center;
+  color: var(--orange);
+  font-size: 12px;
+  line-height: 1;
+  opacity: .7;
+}
+.bp-line-out { margin-top: 4px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.bp-line-out .m { color: var(--green); font-weight: 700; }
+
+.hero-art-cap {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-4);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- 深色理念条 */
+.band {
+  background: var(--ink);
+  color: #f2eddf;
+  padding: 78px 0 82px;
+  position: relative;
+  overflow: hidden;
+}
+.band::before {
+  content: "f′(x)";
+  position: absolute;
+  right: 3%;
+  top: 46%;
+  transform: translateY(-50%) rotate(-6deg);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 200px;
+  color: rgba(255, 255, 255, .028);
+  line-height: 1;
+  pointer-events: none;
+}
+.band-in { position: relative; }
+.band-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .22em;
+  color: #d98b52;
+  margin-bottom: 18px;
+}
+.band-title {
+  font-size: clamp(28px, 3.8vw, 44px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+.band-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
+  margin-top: 44px;
+}
+.band-card {
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  padding-top: 18px;
+}
+.band-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #d98b52;
+  letter-spacing: .1em;
+}
+.band-card h3 { margin: 8px 0 8px; font-size: 20px; }
+.band-card p { color: rgba(242, 237, 223, .66); font-size: 15px; line-height: 1.85; }
+
+/* ---------------------------------------------------------------- 通用区块 */
+.section { padding: 92px 0; }
+.section-alt {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.sec-head { max-width: 760px; }
+.sec-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: none;
+  flex-wrap: wrap;
+}
+.sec-kicker {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .22em;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+.sec-title {
+  font-size: clamp(27px, 3.4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.sec-lead {
+  margin-top: 16px;
+  color: var(--ink-3);
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 62ch;
+}
+
+/* ---------------------------------------------------------------- 知识点卡 */
+.rules {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 42px;
+}
+.rule {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 20px 18px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.rule:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: #d6cdb6;
+}
+.rule-no {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--ink-4);
+}
+.rule h3 { margin-top: 6px; font-size: 17px; }
+.rule-formula {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--blue);
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+.rule-ex {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  color: var(--ink-2);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 5px 8px;
+  line-height: 1.5;
+}
+.rule-note { margin-top: 10px; font-size: 13px; color: var(--ink-3); line-height: 1.7; }
+
+.rules-foot {
+  margin-top: 26px;
+  font-size: 14.5px;
+  color: var(--ink-3);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.8;
+}
+.rules-foot .mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--orange-soft);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.rules-foot b { color: var(--ink); }
+
+/* ---------------------------------------------------------------- 关卡地图 */
+.map-meter { text-align: right; min-width: 180px; }
+.map-meter p {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+.map-meter p b { font-size: 26px; color: var(--ink); margin-right: 2px; }
+.meter {
+  height: 5px;
+  border-radius: 99px;
+  background: #e6dfcd;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--orange), #e0913f);
+  border-radius: 99px;
+  transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 40px;
+}
+.lv {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 20px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 258px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.lv:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.lv.is-locked {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  color: var(--ink-3);
+}
+.lv.is-locked:hover { transform: none; box-shadow: none; }
+.lv.is-current { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-soft), var(--shadow-sm); }
+
+.lv-no {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+  color: #d9d1bc;
+  letter-spacing: -.02em;
+}
+.lv.is-current .lv-no { color: var(--orange); }
+.lv.is-done .lv-no { color: var(--green); }
+.lv-name { margin-top: 10px; font-size: 19px; }
+.lv-chip {
+  align-self: flex-start;
+  margin-top: 8px;
+  font-size: 11.5px;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 9px;
+  background: var(--paper);
+}
+.lv-goal {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.lv-stars {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 15px;
+  letter-spacing: .1em;
+  color: #ddd5c1;
+}
+.lv-stars .on { color: var(--gold); }
+.lv-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.lv-btn:hover { background: var(--orange); border-color: var(--orange); color: #fffaf3; }
+.lv.is-locked .lv-btn { cursor: not-allowed; color: var(--ink-4); }
+.lv.is-locked .lv-btn:hover { background: var(--paper); border-color: var(--line); color: var(--ink-4); }
+
+/* ---------------------------------------------------------------- 怎么玩 */
+.how {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 42px;
+}
+.how-item {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.how-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--orange);
+  letter-spacing: .1em;
+}
+.how-item h3 { margin: 8px 0 8px; font-size: 20px; }
+.how-item p { color: var(--ink-3); font-size: 15px; line-height: 1.85; }
+
+.classroom {
+  margin-top: 46px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: 12px;
+  padding: 24px 26px;
+}
+.classroom h3 { font-size: 16px; margin-bottom: 12px; }
+.classroom ul { display: flex; flex-direction: column; gap: 8px; }
+.classroom li {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.8;
+}
+.classroom li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: .6;
+}
+.classroom b {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 5px;
+}
+
+/* ---------------------------------------------------------------- 作品信息 */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  gap: 34px;
+  margin-top: 40px;
+  align-items: start;
+}
+.facts { display: flex; flex-direction: column; }
+.facts > div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts > div:first-child { border-top: 1px solid var(--line); }
+.facts dt { font-size: 13px; color: var(--ink-4); letter-spacing: .04em; padding-top: 2px; }
+.facts dd { font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+
+.design { margin-top: 32px; }
+.design h3 { font-size: 17px; margin-bottom: 12px; }
+.design ul { display: flex; flex-direction: column; gap: 10px; }
+.design li {
+  font-size: 14.8px;
+  color: var(--ink-3);
+  line-height: 1.85;
+  padding-left: 18px;
+  position: relative;
+}
+.design li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .75em;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--orange);
+  border-radius: 50%;
+}
+.design b { color: var(--ink); }
+
+.ai-note {
+  background: var(--ink);
+  color: #eee8da;
+  border-radius: var(--r);
+  padding: 26px 24px;
+  box-shadow: var(--shadow);
+}
+.ai-note h3 {
+  font-size: 17px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.ai-note dl { margin-top: 6px; }
+.ai-note dl > div { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.ai-note dl > div:last-child { border: 0; }
+.ai-note dt { font-size: 11.5px; letter-spacing: .12em; color: #d98b52; margin-bottom: 4px; }
+.ai-note dd { font-size: 13.8px; line-height: 1.75; color: rgba(238, 232, 218, .8); }
+.ai-note-foot {
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(238, 232, 218, .45);
+  line-height: 1.7;
+}
+.ai-note code { color: rgba(238, 232, 218, .62); }
+
+/* ---------------------------------------------------------------- 页脚 */
+.foot {
+  background: var(--ink);
+  color: rgba(238, 232, 218, .7);
+  padding: 46px 0 40px;
+}
+.foot-in { display: flex; flex-direction: column; gap: 8px; }
+.foot-brand {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: #f4efe2;
+  letter-spacing: .04em;
+}
+.foot-line { font-size: 13px; line-height: 1.8; }
+.foot-author { color: rgba(238, 232, 218, .9); }
+.foot-author b { color: #f4efe2; border-bottom: 1px dashed rgba(244, 239, 226, .4); font-weight: 500; }
+.foot-copy { font-size: 12px; color: rgba(238, 232, 218, .38); margin-top: 6px; }
+
+.noscript {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--red);
+  color: #fff;
+  text-align: center;
+  padding: 12px;
+  z-index: 300;
+}
+
+/* ==========================================================================
+   游戏层
+   ========================================================================== */
+.game {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(27, 34, 48, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 34, 48, .035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.game-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 244, 236, .93);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.game-top-in {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 62px;
+}
+.g-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; }
+.g-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--orange);
+  background: var(--orange-soft);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+.g-name { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+.g-chip {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 1px 9px;
+}
+.g-stats { display: flex; gap: 22px; }
+.g-stats span { display: flex; flex-direction: column; line-height: 1.2; }
+.g-stats i {
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+}
+.g-stats b { font-size: 16px; font-family: var(--serif); }
+.g-bar { height: 3px; background: var(--line-2); }
+.g-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--orange);
+  transition: width .35s ease;
+}
+
+.game-main { padding: 34px 0 70px; }
+
+.g-panel {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 38px 40px 34px;
+}
+.g-panel + .g-panel { margin-top: 18px; }
+
+.g-kicker {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .18em;
+  color: var(--orange);
+}
+.g-h2 { margin-top: 10px; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+
+.g-goal {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--green-soft);
+  border-radius: 8px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  flex-wrap: wrap;
+}
+.g-goal span {
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--green);
+  border: 1px solid rgba(13, 115, 85, .3);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.g-brief { margin-top: 20px; font-size: 17px; line-height: 1.9; color: var(--ink-2); }
+.g-mission {
+  margin-top: 22px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line);
+}
+.g-mission span {
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--ink-4);
+}
+.g-mission p { margin-top: 6px; font-size: 15px; color: var(--ink-3); line-height: 1.85; }
+
+.g-actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+
+/* ------------------------------------------------ 答题 */
+.g-play { padding-bottom: 30px; }
+.q-tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--orange);
+  background: var(--orange-soft);
+  border-radius: 5px;
+  padding: 3px 10px;
+}
+.q-body {
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.q-body .q-note {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+.build {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+.build-cap {
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--ink-4);
+  margin-bottom: 8px;
+}
+.build-list { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+.build-list li {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink-2);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.build-list li.is-sum {
+  color: var(--green);
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  padding-top: 8px;
+  margin-top: 2px;
+}
+.build-list .b-no {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-4);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, transform .12s ease;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.4;
+  min-height: 62px;
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.opt:active:not(:disabled) { transform: translateY(1px); }
+.opt-key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  background: var(--paper);
+}
+.opt-txt { flex: 1; }
+.opt:disabled { cursor: default; }
+.opt.is-correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+}
+.opt.is-correct .opt-key { border-color: var(--green); color: var(--green); background: #fff; }
+.opt.is-wrong {
+  border-color: var(--red);
+  background: var(--red-soft);
+  color: var(--red);
+}
+.opt.is-wrong .opt-key { border-color: var(--red); color: var(--red); background: #fff; }
+.opt.is-dim { opacity: .45; }
+
+/* ------------------------------------------------ 配对 */
+.match {
+  display: grid;
+  grid-template-columns: 1fr 26px 1fr;
+  gap: 10px;
+  margin-top: 24px;
+  align-items: start;
+}
+.match-cap {
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--ink-4);
+  margin-bottom: 8px;
+  text-align: center;
+}
+.match-mid {
+  display: grid;
+  place-items: center;
+  color: var(--ink-4);
+  padding-top: 40px;
+}
+.match-list { display: flex; flex-direction: column; gap: 8px; }
+.mcard {
+  padding: 12px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 19px;
+  text-align: center;
+  transition: border-color .15s ease, background-color .15s ease, transform .12s ease;
+}
+.mcard:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+.mcard.is-pick {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  box-shadow: 0 0 0 3px rgba(31, 95, 191, .12);
+}
+.mcard.is-done {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green);
+  cursor: default;
+}
+.mcard.is-bad { animation: shake .32s ease; border-color: var(--red); background: var(--red-soft); }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.match-msg {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.match-msg.is-ok { background: var(--green-soft); color: var(--green); }
+.match-msg.is-no { background: var(--red-soft); color: var(--red); }
+
+/* ------------------------------------------------ 反馈 */
+.feedback {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--line);
+  border-radius: 0 10px 10px 0;
+  background: var(--paper);
+}
+.feedback.is-ok { border-color: var(--green); background: var(--green-soft); }
+.feedback.is-no { border-color: var(--red); background: var(--red-soft); }
+.fb-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.feedback.is-ok .fb-title { color: var(--green); }
+.feedback.is-no .fb-title { color: var(--red); }
+.fb-why { font-size: 14.8px; line-height: 1.85; color: var(--ink-2); }
+.fb-why sup { font-size: .6em; }
+#fbNext { margin-top: 16px; }
+
+/* ------------------------------------------------ 关卡完成 */
+.d-stars {
+  margin-top: 18px;
+  font-size: 30px;
+  letter-spacing: .14em;
+  line-height: 1;
+}
+.d-stars span { color: #e0d9c6; }
+.d-stars .on { color: var(--gold); }
+
+.d-nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+.d-nums-4 { grid-template-columns: repeat(4, 1fr); }
+.d-nums > div {
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.d-nums dt { font-size: 11.5px; color: var(--ink-4); letter-spacing: .06em; }
+.d-nums dd {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.kcard {
+  margin-top: 26px;
+  padding: 22px 22px 20px;
+  background: linear-gradient(180deg, #fdfaf1, var(--paper));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.kcard-cap {
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+.kcard h3 { font-size: 18px; }
+.kcard ul { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+.kcard li {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink-2);
+  padding-left: 15px;
+  position: relative;
+  line-height: 1.7;
+}
+.kcard li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 5px;
+  height: 5px;
+  background: var(--orange);
+  border-radius: 50%;
+  opacity: .55;
+}
+.kcard-tip {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.8;
+}
+
+/* ------------------------------------------------ 通关 */
+.rank {
+  margin-top: 16px;
+  text-align: center;
+  padding: 26px 20px 24px;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 100% at 50% 0%, #fdf1e4 0%, #fbf7ec 60%, var(--card) 100%);
+  border: 1px solid var(--line);
+}
+.rank-cap { font-size: 11.5px; letter-spacing: .16em; color: var(--ink-4); }
+.rank-title {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--orange);
+}
+.rank-note { margin-top: 8px; font-size: 14.5px; color: var(--ink-3); }
+
+.f-levels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 22px;
+}
+.f-lv {
+  text-align: center;
+  padding: 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.f-lv b { display: block; font-size: 13.5px; }
+.f-lv span { font-size: 13px; letter-spacing: .08em; color: #ddd5c1; }
+.f-lv span .on { color: var(--gold); }
+.f-lv em {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ink-4);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 1040px) {
+  .hero-in { gap: 36px; }
+  .rules { grid-template-columns: repeat(3, 1fr); }
+  .levels { grid-template-columns: repeat(3, 1fr); }
+  .lv { min-height: 240px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .f-levels { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .hero-in { grid-template-columns: 1fr; }
+  .hero-copy { order: -1; }
+  .hero { padding: 36px 0 56px; }
+  .band-grid { grid-template-columns: 1fr; gap: 24px; }
+  .how { grid-template-columns: 1fr; gap: 22px; }
+  .rules { grid-template-columns: repeat(2, 1fr); }
+  .levels { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 66px 0; }
+  .g-panel { padding: 28px 22px 26px; border-radius: 16px; }
+  .options { grid-template-columns: 1fr; }
+  .g-h2 { font-size: 27px; }
+  .q-body { font-size: 23px; }
+  .match { grid-template-columns: 1fr; }
+  .match-mid { padding: 0; transform: rotate(90deg); }
+  .match-list { flex-direction: row; flex-wrap: wrap; }
+  .mcard { flex: 1 1 45%; }
+  .game-top-in { height: 56px; gap: 12px; }
+  .g-stats { gap: 14px; }
+  .g-chip { display: none; }
+  .d-nums-4 { grid-template-columns: repeat(2, 1fr); }
+  .rank-title { font-size: 34px; }
+  .hero-stats b { font-size: 24px; }
+}
+
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .hero h1 { font-size: clamp(44px, 13vw, 60px); }
+  .hero-sub { font-size: 17px; }
+  .hero-lead { font-size: 15.5px; }
+  .hero-stats { flex-wrap: wrap; gap: 14px 0; }
+  .hero-stats li { flex: 1 1 50%; border-right: 0; }
+  .hero-stats li:nth-child(odd) { border-right: 1px solid var(--line); }
+  .rules { grid-template-columns: 1fr; }
+  .levels { grid-template-columns: 1fr; }
+  .lv { min-height: 0; }
+  .facts > div { grid-template-columns: 1fr; gap: 2px; }
+  .d-nums { grid-template-columns: repeat(2, 1fr); }
+  .f-levels { grid-template-columns: repeat(2, 1fr); }
+  .g-stats span:nth-child(2) { display: none; }
+  .g-panel { padding: 24px 16px 22px; }
+  .q-body { font-size: 21px; }
+  .opt { font-size: 17px; min-height: 56px; }
+  .g-brand .g-name { font-size: 15.5px; }
+  .btn-lg { padding: 12px 22px; font-size: 15.5px; }
+  .hero-cta .btn { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="导数工坊 首页">
+      <span class="brand-mark" aria-hidden="true">f′</span>
+      <span class="brand-txt"><b>导数工坊</b><i>DERIVATIVE WORKSHOP</i></span>
+    </a>
+    <nav class="nav" aria-label="站内导航">
+      <a href="#knowledge">知识点</a>
+      <a href="#levels">五道工序</a>
+      <a href="#how">怎么玩</a>
+      <a href="#about">作品信息</a>
+    </nav>
+    <button class="btn btn-primary btn-sm" type="button" data-start>开始闯关</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================ 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>AI ＋ 高数 · 知识闯关</p>
+        <h1>导数<span class="h1-accent">工坊</span></h1>
+        <p class="hero-sub">一个知识点，五道工序：<b>导数的运算</b></p>
+        <p class="hero-lead">公式、加减、乘积、商、链式——五种法则拆成五道工序。每关只练一个动作，答错当场讲清为什么；五关走完，拿到任何函数都知道先从哪儿下手。</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" type="button" data-start>进入工坊</button>
+          <a class="btn btn-ghost btn-lg" href="#how">先看怎么玩</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>5</b><span>道工序</span></li>
+          <li><b>22</b><span>道练习</span></li>
+          <li><b>≈8′</b><span>一局时长</span></li>
+          <li><b>1</b><span>个知识点</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <div class="bp" aria-hidden="true">
+          <div class="bp-head">
+            <span>工序 02 · 流水线</span>
+            <span class="bp-tag">逐项加工</span>
+          </div>
+          <div class="bp-line">
+            <span class="bp-lab">输入</span>
+            <p class="m">f(x) = 3x<sup>3</sup> − 2x<sup>2</sup> + 5x − 7</p>
+          </div>
+          <div class="bp-grid">
+            <div class="bp-cell is-in">3x<sup>3</sup></div>
+            <div class="bp-cell is-in">−2x<sup>2</sup></div>
+            <div class="bp-cell is-in">5x</div>
+            <div class="bp-cell is-in">−7</div>
+            <div class="bp-arrow">↓</div>
+            <div class="bp-arrow">↓</div>
+            <div class="bp-arrow">↓</div>
+            <div class="bp-arrow">↓</div>
+            <div class="bp-cell is-out">9x<sup>2</sup></div>
+            <div class="bp-cell is-out">−4x</div>
+            <div class="bp-cell is-out">5</div>
+            <div class="bp-cell is-out">0</div>
+          </div>
+          <div class="bp-line bp-line-out">
+            <span class="bp-lab">输出</span>
+            <p class="m">f′(x) = 9x<sup>2</sup> − 4x + 5</p>
+          </div>
+        </div>
+        <p class="hero-art-cap">常数项求导归零，所以最后的 −7 消失了。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 原理三联 -->
+  <section class="band">
+    <div class="wrap band-in">
+      <p class="band-kicker">THE ONE IDEA</p>
+      <h2 class="band-title">求导不是背公式，<br>是照着工序加工。</h2>
+      <div class="band-grid">
+        <article class="band-card">
+          <span class="band-no">01</span>
+          <h3>认结构</h3>
+          <p>先看它是什么形状：单项式、加减、乘积、商，还是一层套一层的复合函数。</p>
+        </article>
+        <article class="band-card">
+          <span class="band-no">02</span>
+          <h3>套法则</h3>
+          <p>结构决定用哪条法则。用错了法则，算得再仔细也是错的。</p>
+        </article>
+        <article class="band-card">
+          <span class="band-no">03</span>
+          <h3>化简合并</h3>
+          <p>逐项算完再合并，把常数项、同类项收拾干净，答案才算落地。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 知识点 -->
+  <section class="section" id="knowledge">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-kicker">KNOWLEDGE POINT</p>
+        <h2 class="sec-title">只练一个知识点：导数的运算</h2>
+        <p class="sec-lead">整份作品只围绕这一件事展开，不掺极限定义、不掺单调性。五张卡片就是全部的武器库——五道工序，每一关只练其中一张。</p>
+      </header>
+      <div class="rules" id="ruleGrid"></div>
+      <p class="rules-foot">
+        <span class="mark">!</span>
+        三条最容易掉进去的坑：<b>(uv)′ ≠ u′v′</b>、<b>商的导数分母要平方</b>、<b>复合函数别忘乘内层导数</b>。这三条会在第 3、4 关被反复点名。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 关卡 -->
+  <section class="section section-alt" id="levels">
+    <div class="wrap">
+      <header class="sec-head sec-head-row">
+        <div>
+          <p class="sec-kicker">FIVE STEPS</p>
+          <h2 class="sec-title">五道工序，一关一个动作</h2>
+          <p class="sec-lead">从认公式到写切线方程，难度一级一级往上走。上一关通关才会解锁下一关。</p>
+        </div>
+        <div class="map-meter">
+          <p><b id="mapStars">0</b><span>/ 15 星</span></p>
+          <div class="meter"><i id="mapBar"></i></div>
+          <button class="link-btn" type="button" data-reset>重置进度</button>
+        </div>
+      </header>
+      <ol class="levels" id="levelGrid"></ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ 怎么玩 -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-kicker">HOW TO PLAY</p>
+        <h2 class="sec-title">三步上手，不用注册</h2>
+        <p class="sec-lead">打开网页就能玩，手机、电脑、教室投影都一样。键盘 1–4 直接选答案，回车确认。</p>
+      </header>
+      <div class="how">
+        <article class="how-item">
+          <span class="how-no">01</span>
+          <h3>读结构</h3>
+          <p>每题只考一个动作。先看清它属于哪类法则：是单项、加减，还是乘积、商、复合？</p>
+        </article>
+        <article class="how-item">
+          <span class="how-no">02</span>
+          <h3>选答案</h3>
+          <p>鼠标点选，或者按键盘 1–4。第一关是配对：点一张左牌，再点一张右牌。</p>
+        </article>
+        <article class="how-item">
+          <span class="how-no">03</span>
+          <h3>看解析</h3>
+          <p>答对答错都有解析。错题会把“坑”单独指出来——为什么这样算不对，比答案本身更重要。</p>
+        </article>
+      </div>
+      <div class="classroom">
+        <h3>课堂用法</h3>
+        <ul>
+          <li>投屏演示：首页点“进入工坊”，按 <b>1–4</b> 作答，适合讲评时全班一起喊答案。</li>
+          <li>跳关讲解：网址后面加 <b>?level=3</b>，直接从「积商台」开始，方便对应教材进度。</li>
+          <li>课后自测：把链接发到班级群，学生自己闯，星级和进度存在本机浏览器里。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 作品信息 -->
+  <section class="section section-alt" id="about">
+    <div class="wrap about">
+      <header class="sec-head">
+        <p class="sec-kicker">ABOUT</p>
+        <h2 class="sec-title">作品信息</h2>
+      </header>
+      <div class="about-grid">
+        <div class="about-main">
+          <dl class="facts">
+            <div><dt>作品名称</dt><dd>导数工坊 · 导数的运算</dd></div>
+            <div><dt>对应知识点</dt><dd>导数的运算（基本公式 · 线性法则 · 乘积与商 · 链式法则 · 切线应用）</dd></div>
+            <div><dt>作品形式</dt><dd>网页版闯关小游戏，单一知识点独立设计</dd></div>
+            <div><dt>适用对象</dt><dd>高职 / 本科一年级《高等数学》学习者，课堂投屏或课后自测</dd></div>
+            <div><dt>一局时长</dt><dd>约 8 分钟（5 关、22 道练习）</dd></div>
+            <div><dt>技术说明</dt><dd>纯静态 HTML / CSS / JavaScript，无框架、无 CDN、无在线字体，断网也能玩</dd></div>
+          </dl>
+
+          <div class="design">
+            <h3>设计思路</h3>
+            <ul>
+              <li><b>一个知识点做透。</b>五关全部服务于“导数的运算”，不混入极限定义与单调性，保证单一知识点、独立闯关。</li>
+              <li><b>一关只练一个动作。</b>认公式 → 逐项求导 → 乘积与商 → 链式法则 → 切线应用，动作不重复，难度不跳跃。</li>
+              <li><b>错也讲清楚。</b>每道题答错都给出正确项和解析，并把高频错误（u′v′、分母不平方、漏乘内层导数）单独点破。</li>
+              <li><b>课堂友好。</b>无需登录与安装，键盘可作答，支持 ?level=3 直接从某一关开始，教室网络不稳也能离线运行。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="ai-note">
+          <h3>AI 使用说明</h3>
+          <dl>
+            <div><dt>使用工具</dt><dd>DeepSeek 系列大语言模型（DeepSeek Harness 编码助手）</dd></div>
+            <div><dt>辅助环节</dt><dd>选题构思、五关脚本与题干撰写、界面结构与样式、代码实现与自测</dd></div>
+            <div><dt>人工审核</dt><dd>全部数学内容——导数公式、答案与干扰项、解析文字——由作者逐题核对</dd></div>
+            <div><dt>责任声明</dt><dd>作品由作者独立完成并署名，AI 仅作为辅助工具，作者承担全部责任</dd></div>
+          </dl>
+          <p class="ai-note-foot">全部公式与答案在交付前用脚本逐题校验通过。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand">f′　导数工坊</p>
+    <p class="foot-line">「AI ＋ 高数」闯关游戏教学设计作品征集 · 单一知识点独立设计 · 个人参与</p>
+    <p class="foot-line foot-author" id="authorLine">作者：<b>〔待填写姓名〕</b>　班级：<b>〔待填写班级〕</b>　学号：<b>〔待填写学号〕</b></p>
+    <p class="foot-copy">© <span id="year">2026</span> 导数工坊 · 导数的运算</p>
+  </div>
+</footer>
+
+<!-- ================================================================ 游戏层 -->
+<div class="game" id="game" role="dialog" aria-label="导数工坊 闯关" hidden>
+  <div class="game-top">
+    <div class="wrap game-top-in">
+      <div class="g-brand">
+        <span class="g-no" id="gNo">01</span>
+        <span class="g-name" id="gName">公式墙</span>
+        <span class="g-chip" id="gChip">配对</span>
+      </div>
+      <div class="g-stats">
+        <span><i>进度</i><b id="gProg">0/6</b></span>
+        <span><i>积分</i><b id="gScore">0</b></span>
+        <span><i>连击</i><b id="gCombo">×1</b></span>
+      </div>
+      <button class="btn btn-quiet btn-sm" id="gExit" type="button">退出</button>
+    </div>
+    <div class="g-bar"><i id="gBarFill"></i></div>
+  </div>
+
+  <div class="game-main">
+    <div class="wrap">
+
+      <!-- 关卡说明 -->
+      <section class="g-panel" id="pIntro" hidden>
+        <p class="g-kicker" id="iKicker">工序 01</p>
+        <h2 class="g-h2" id="iTitle">公式墙</h2>
+        <p class="g-goal"><span>目标</span><b id="iGoal"></b></p>
+        <p class="g-brief" id="iBrief"></p>
+        <div class="g-mission"><span>为什么练这个</span><p id="iMission"></p></div>
+        <div class="g-actions">
+          <button class="btn btn-primary btn-lg" id="iStart" type="button">开工</button>
+        </div>
+      </section>
+
+      <!-- 答题 -->
+      <section class="g-panel g-play" id="pPlay" hidden>
+        <p class="q-tag" id="qTag">① 三次项</p>
+        <div class="q-body" id="qBody"></div>
+
+        <div class="build" id="build" hidden>
+          <p class="build-cap">工序记录</p>
+          <ol class="build-list" id="buildList"></ol>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="match" id="match" hidden>
+          <div class="match-col">
+            <p class="match-cap">函数</p>
+            <div class="match-list" id="matchLeft"></div>
+          </div>
+          <div class="match-mid" aria-hidden="true">→</div>
+          <div class="match-col">
+            <p class="match-cap">它的导数</p>
+            <div class="match-list" id="matchRight"></div>
+          </div>
+        </div>
+        <p class="match-msg" id="matchMsg" aria-live="polite" hidden></p>
+
+        <div class="feedback" id="feedback" aria-live="polite" hidden>
+          <p class="fb-title" id="fbTitle"></p>
+          <p class="fb-why" id="fbWhy"></p>
+          <button class="btn btn-primary" id="fbNext" type="button">继续</button>
+        </div>
+      </section>
+
+      <!-- 关卡完成 -->
+      <section class="g-panel" id="pDone" hidden>
+        <p class="g-kicker" id="dKicker">工序 01 完成</p>
+        <h2 class="g-h2" id="dTitle">公式墙 · 完成</h2>
+        <p class="d-stars" id="dStars" aria-label="本关星级"></p>
+        <dl class="d-nums">
+          <div><dt>本关积分</dt><dd id="dScore">0</dd></div>
+          <div><dt>失误次数</dt><dd id="dMiss">0</dd></div>
+          <div><dt>累计星级</dt><dd id="dTotalStars">0</dd></div>
+        </dl>
+        <div class="kcard">
+          <p class="kcard-cap">工序卡 · 带走这一条</p>
+          <h3 id="dCardTitle"></h3>
+          <ul id="dCardItems"></ul>
+          <p class="kcard-tip" id="dCardTip"></p>
+        </div>
+        <div class="g-actions">
+          <button class="btn btn-primary btn-lg" id="dNext" type="button">下一道工序</button>
+        </div>
+      </section>
+
+      <!-- 通关总结 -->
+      <section class="g-panel g-final" id="pFinal" hidden>
+        <p class="g-kicker">全部工序完成</p>
+        <h2 class="g-h2">通关</h2>
+        <div class="rank">
+          <p class="rank-cap">你的称号</p>
+          <p class="rank-title" id="fRank">总工程师</p>
+          <p class="rank-note" id="fNote"></p>
+        </div>
+        <dl class="d-nums d-nums-4">
+          <div><dt>总星级</dt><dd id="fStars">0</dd></div>
+          <div><dt>总积分</dt><dd id="fScore">0</dd></div>
+          <div><dt>失误</dt><dd id="fMiss">0</dd></div>
+          <div><dt>用时</dt><dd id="fTime">0′</dd></div>
+        </dl>
+        <div class="f-levels" id="fLevels"></div>
+        <div class="g-actions">
+          <button class="btn btn-primary" id="fAgain" type="button">再来一遍</button>
+          <button class="btn btn-ghost" id="fBack" type="button">回到首页</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <p class="noscript">这个闯关游戏需要开启 JavaScript 才能运行。</p>
+</noscript>
+
+<script>
+/* ---------- levels ---------- */
+/* ==========================================================================
+   导数工坊 · 关卡数据
+   知识点：导数的运算（单一知识点）
+   五道工序：基本公式 → 线性运算 → 乘积/商 → 链式法则 → 切线应用
+   所有答案均可在 tools/check.js 中自动校验。
+   ========================================================================== */
+
+var LEVELS = [
+  /* ------------------------------------------------------------------ 01 */
+  {
+    id: 1,
+    no: '01',
+    name: '公式墙',
+    type: 'match',
+    chip: '配对',
+    short: '六张基本牌',
+    goal: '认熟 6 个基本初等函数的导数',
+    brief: '左边是函数，右边是它的导数。点一张左牌、再点一张右牌，把 6 对全部配齐。',
+    mission: '工厂的第一道工序是认料。求导也一样——先认得出每个基本函数的导数，后面才有得谈。',
+    pairs: [
+      {
+        id: 'p1',
+        left: 'x<sup>5</sup>',
+        right: '5x<sup>4</sup>',
+        rule: '幂函数：指数搬到前面，再减 1 → (x<sup>n</sup>)′ = n·x<sup>n−1</sup>'
+      },
+      {
+        id: 'p2',
+        left: '&radic;x',
+        right: '1 / (2&radic;x)',
+        rule: '&radic;x 就是 x<sup>1/2</sup>，代幂函数公式得 (1/2)x<sup>−1/2</sup>'
+      },
+      {
+        id: 'p3',
+        left: 'e<sup>x</sup>',
+        right: 'e<sup>x</sup>',
+        rule: '以 e 为底的指数函数，求导后还是自己：唯一不动的函数'
+      },
+      {
+        id: 'p4',
+        left: 'ln x',
+        right: '1 / x',
+        rule: '(ln x)′ = 1/x，注意定义域是 x &gt; 0'
+      },
+      {
+        id: 'p5',
+        left: 'sin x',
+        right: 'cos x',
+        rule: '(sin x)′ = cos x；顺便记住 (cos x)′ = −sin x'
+      },
+      {
+        id: 'p6',
+        left: 'x<sup>&minus;1</sup>',
+        right: '&minus;1 / x<sup>2</sup>',
+        rule: 'x<sup>−1</sup> 就是 1/x，代幂函数公式得 −x<sup>−2</sup> = −1/x<sup>2</sup>'
+      }
+    ],
+    card: {
+      title: '六个必须背下来的基本公式',
+      items: [
+        '(C)′ = 0　（常数的导数是 0）',
+        '(x<sup>n</sup>)′ = n·x<sup>n−1</sup>',
+        '(&radic;x)′ = 1/(2&radic;x)　　(1/x)′ = −1/x<sup>2</sup>',
+        '(e<sup>x</sup>)′ = e<sup>x</sup>　　(ln x)′ = 1/x',
+        '(sin x)′ = cos x　　(cos x)′ = −sin x'
+      ],
+      tip: '幂函数只做两件事：指数搬到系数前面，指数本身减 1。'
+    }
+  },
+
+  /* ------------------------------------------------------------------ 02 */
+  {
+    id: 2,
+    no: '02',
+    name: '流水线',
+    type: 'steps',
+    chip: '逐项',
+    short: '一项一项来',
+    goal: '用线性法则给多项式逐项求导',
+    brief: 'f(x) = 3x<sup>3</sup> − 2x<sup>2</sup> + 5x − 7。按顺序处理每一项，右边会一段一段地拼出 f′(x)。',
+    mission: '多项式求导不是整体推导，而是四项分别加工再相加。每一项都只考一个动作：系数乘指数、指数减一。',
+    steps: [
+      {
+        tag: '① 三次项',
+        q: '(3x<sup>3</sup>)′ = ?',
+        options: ['9x<sup>2</sup>', '3x<sup>2</sup>', '9x<sup>3</sup>', 'x<sup>2</sup>'],
+        correct: 0,
+        build: '9x<sup>2</sup>',
+        why: '系数 3 乘指数 3 得 9，指数从 3 减到 2：9x<sup>2</sup>。'
+      },
+      {
+        tag: '② 二次项',
+        q: '(−2x<sup>2</sup>)′ = ?',
+        options: ['−4x', '−2x', '4x', '−4x<sup>2</sup>'],
+        correct: 0,
+        build: '− 4x',
+        why: '系数 −2 乘指数 2 得 −4，指数从 2 减到 1：−4x。'
+      },
+      {
+        tag: '③ 一次项',
+        q: '(5x)′ = ?',
+        options: ['5', '5x', '0', 'x'],
+        correct: 0,
+        build: '+ 5',
+        why: '5x 是 x 的 5 倍，x′ = 1，所以 (5x)′ = 5。一次项求导剩常数。'
+      },
+      {
+        tag: '④ 常数项',
+        q: '(−7)′ = ?',
+        options: ['0', '−7', '7', '−7x'],
+        correct: 0,
+        build: '+ 0',
+        why: '常数的导数是 0。所以那一项 −7 在求导后直接消失，不是变成 −7。'
+      },
+      {
+        tag: '⑤ 合并',
+        isSum: true,
+        q: '把四项加起来，f′(x) = ?',
+        options: [
+          '9x<sup>2</sup> − 4x + 5',
+          '9x<sup>2</sup> − 4x − 7',
+          '9x<sup>2</sup> − 2x + 5',
+          '3x<sup>2</sup> − 4x + 5'
+        ],
+        correct: 0,
+        build: '= 9x<sup>2</sup> − 4x + 5',
+        why: '9x<sup>2</sup> + (−4x) + 5 + 0 = 9x<sup>2</sup> − 4x + 5。常数项归零，所以 −7 没了。'
+      }
+    ],
+    card: {
+      title: '线性法则：加减和数乘可以直接拆',
+      items: [
+        '(u ± v)′ = u′ ± v′',
+        '(C·u)′ = C·u′',
+        '多项式求导 = 逐项求导，再把结果相加',
+        '常数项 (C)′ = 0，求导后消失'
+      ],
+      tip: '遇到一长串加减，先别想整体，一项一项拆开加工就行。'
+    }
+  },
+
+  /* ------------------------------------------------------------------ 03 */
+  {
+    id: 3,
+    no: '03',
+    name: '积商台',
+    type: 'steps',
+    chip: '选择',
+    short: '别写成 u′v′',
+    goal: '分清乘积法则与商法则，避开三个高频坑',
+    brief: '三台机器：一台处理乘积，一台处理商，还有一台是指数乘幂函数。每台都有一个最容易掉进去的坑。',
+    mission: '乘积和商的导数是最容易想当然的地方。这一关专门把“想当然”的三种写法摆出来，让你亲手排除掉。',
+    steps: [
+      {
+        tag: '① 乘积法则',
+        q: 'y = (x<sup>2</sup> + 1)(x − 2)，求 y′',
+        options: [
+          '3x<sup>2</sup> − 4x + 1',
+          '2x',
+          '2x(x − 2)',
+          '3x<sup>2</sup> − 4x − 1'
+        ],
+        correct: 0,
+        why: '(uv)′ = u′v + uv′，取 u = x<sup>2</sup>+1、v = x−2：2x(x−2) + (x<sup>2</sup>+1) = 3x<sup>2</sup> − 4x + 1。把 (uv)′ 直接当成 u′v′（也就是 2x）是这里最常见的错。'
+      },
+      {
+        tag: '② 商法则',
+        q: 'y = (x + 1)/(x − 1)，求 y′',
+        options: [
+          '−2 / (x − 1)<sup>2</sup>',
+          '2 / (x − 1)<sup>2</sup>',
+          '1 / (x − 1)<sup>2</sup>',
+          '−2 / (x − 1)'
+        ],
+        correct: 0,
+        why: '(u/v)′ = (u′v − uv′)/v<sup>2</sup>。分子 = 1·(x−1) − (x+1)·1 = −2，分母 (x−1)<sup>2</sup>，所以是 −2/(x−1)<sup>2</sup>。分母忘记平方是最常见的失分点。'
+      },
+      {
+        tag: '③ 乘积 + 指数',
+        q: 'y = x<sup>2</sup>e<sup>x</sup>，求 y′',
+        options: [
+          'e<sup>x</sup>(x<sup>2</sup> + 2x)',
+          '2xe<sup>x</sup>',
+          'e<sup>x</sup>(x<sup>2</sup> + 2)',
+          'x<sup>2</sup>e<sup>x</sup>'
+        ],
+        correct: 0,
+        why: 'u = x<sup>2</sup>、v = e<sup>x</sup>：u′v + uv′ = 2x·e<sup>x</sup> + x<sup>2</sup>·e<sup>x</sup> = e<sup>x</sup>(x<sup>2</sup> + 2x)。提出 e<sup>x</sup> 只是整理，不能只留一项。'
+      }
+    ],
+    card: {
+      title: '乘积法则与商法则',
+      items: [
+        '(uv)′ = u′v + uv′　　（两项，别漏）',
+        '(u/v)′ = (u′v − uv′)/v<sup>2</sup>　（分子有顺序，分母要平方）',
+        '先分清谁是 u、谁是 v，再套公式',
+        '能展开的先展开，也是一种合法解法'
+      ],
+      tip: '(uv)′ ≠ u′v′，(u/v)′ ≠ u′/v′——这两条是把公式记混的重灾区。'
+    }
+  },
+
+  /* ------------------------------------------------------------------ 04 */
+  {
+    id: 4,
+    no: '04',
+    name: '套娃间',
+    type: 'steps',
+    chip: '分步',
+    short: '由外向内',
+    goal: '用链式法则拆开复合函数',
+    brief: 'y = sin(3x<sup>2</sup> + 1) 像一只套娃：外层是 sin，内层是 3x<sup>2</sup> + 1。先拆内层，再求外层，最后相乘。',
+    mission: '复合函数不能一步到位。这一关把链式法则拆成三个明确的动作：内层求导、外层求导、两者相乘。',
+    steps: [
+      {
+        tag: '① 拆内层',
+        q: '令 u = 3x<sup>2</sup> + 1，那么 u′ = ?',
+        options: ['6x', '3x', '6x<sup>2</sup>', '2x'],
+        correct: 0,
+        build: '内层 u′ = 6x',
+        why: '(3x<sup>2</sup> + 1)′ = 6x。内层就是那个“套在里面”的函数。'
+      },
+      {
+        tag: '② 求外层',
+        q: '外层 y = sin u，那么 y 对 u 的导数 y′<sub>u</sub> = ?',
+        options: ['cos u', '−sin u', 'sin u', '−cos u'],
+        correct: 0,
+        build: '外层 y′<sub>u</sub> = cos u',
+        why: '(sin u)′ = cos u，先把 u 当成一个整体，不要急着展开。'
+      },
+      {
+        tag: '③ 相乘',
+        isSum: true,
+        q: '按链式法则，y′ = y′<sub>u</sub> · u′ = ?',
+        options: [
+          '6x·cos(3x<sup>2</sup> + 1)',
+          'cos(3x<sup>2</sup> + 1)',
+          '−6x·sin(3x<sup>2</sup> + 1)',
+          '6x·sin(3x<sup>2</sup> + 1)'
+        ],
+        correct: 0,
+        build: 'y′ = 6x·cos(3x<sup>2</sup> + 1)',
+        why: '把 u 换回 3x<sup>2</sup> + 1：y′ = cos(3x<sup>2</sup>+1) · 6x。漏掉那个 6x，就是漏乘内层导数——链式法则最典型的错。'
+      },
+      {
+        tag: '④ 换一个试试',
+        q: 'y = ln(x<sup>2</sup> + 1)，求 y′',
+        options: [
+          '2x / (x<sup>2</sup> + 1)',
+          '1 / (x<sup>2</sup> + 1)',
+          '2x',
+          '2x·ln(x<sup>2</sup> + 1)'
+        ],
+        correct: 0,
+        why: '外层 ln u 的导数是 1/u，内层 (x<sup>2</sup>+1)′ = 2x，相乘得 (1/(x<sup>2</sup>+1))·2x = 2x/(x<sup>2</sup>+1)。'
+      }
+    ],
+    card: {
+      title: '链式法则：由外向内，层层相乘',
+      items: [
+        'y = f(u)，u = u(x) ⟹ y′<sub>x</sub> = f′(u) · u′(x)',
+        '第一步：找出“外层”和“内层”',
+        '第二步：外层对 u 求导，先不动内层',
+        '第三步：乘上内层的导数',
+        '例：(sin(3x<sup>2</sup>+1))′ = cos(3x<sup>2</sup>+1)·6x'
+      ],
+      tip: '拆开之后一定要把 u 换回 x，并且别忘乘内层的导数。'
+    }
+  },
+
+  /* ------------------------------------------------------------------ 05 */
+  {
+    id: 5,
+    no: '05',
+    name: '切线门',
+    type: 'steps',
+    chip: '综合',
+    short: '求导 → 代点 → 方程',
+    goal: '把导数运算用到切线方程上',
+    brief: 'f(x) = x<sup>3</sup> − 3x，求它在 x = 2 处的切线方程。四步：先求导，再算斜率，找到切点，写方程。',
+    mission: '导数的运算最终要落到“用”上。这一关把前面几关的法则串起来，走完一条从函数到切线的完整链路。',
+    steps: [
+      {
+        tag: '① 先求导',
+        q: 'f(x) = x<sup>3</sup> − 3x，则 f′(x) = ?',
+        options: ['3x<sup>2</sup> − 3', '3x<sup>2</sup>', 'x<sup>2</sup> − 3', '3x<sup>2</sup> − 3x'],
+        correct: 0,
+        build: 'f′(x) = 3x<sup>2</sup> − 3',
+        why: '(x<sup>3</sup>)′ = 3x<sup>2</sup>，(−3x)′ = −3，所以 f′(x) = 3x<sup>2</sup> − 3。'
+      },
+      {
+        tag: '② 算斜率',
+        q: '切线斜率 k = f′(2) = ?',
+        options: ['9', '3', '12', '6'],
+        correct: 0,
+        build: 'k = f′(2) = 9',
+        why: '把 x = 2 代进导数：f′(2) = 3×4 − 3 = 9。注意代进的是 f′，不是 f。'
+      },
+      {
+        tag: '③ 找切点',
+        q: '切点的纵坐标 f(2) = ?',
+        options: ['2', '8', '−4', '6'],
+        correct: 0,
+        build: '切点 (2, 2)',
+        why: 'f(2) = 8 − 6 = 2，所以切点是 (2, 2)。切点用原函数算，斜率用导数算，这一步最容易串。'
+      },
+      {
+        tag: '④ 写方程',
+        isSum: true,
+        q: '用点斜式写出的切线方程是？',
+        options: ['y = 9x − 16', 'y = 9x + 16', 'y = 9x − 2', 'y = 9x + 2'],
+        correct: 0,
+        build: 'y − 2 = 9(x − 2)，即 y = 9x − 16',
+        why: 'y − f(2) = f′(2)(x − 2) → y − 2 = 9(x − 2) → y = 9x − 16。'
+      }
+    ],
+    card: {
+      title: '切线方程：三步不能跳',
+      items: [
+        'k = f′(x<sub>0</sub>)　（斜率来自导数）',
+        '切点 = (x<sub>0</sub>, f(x<sub>0</sub>))　（纵坐标来自原函数）',
+        'y − f(x<sub>0</sub>) = f′(x<sub>0</sub>)(x − x<sub>0</sub>)',
+        '例：f(x)=x<sup>3</sup>−3x 在 x=2 处：y = 9x − 16'
+      ],
+      tip: '求导 → 代点 → 点斜式。顺序反过来，答案一定错。'
+    }
+  }
+];
+
+/* ------------------------------------------------------------------ 知识点卡片 */
+var RULES = [
+  {
+    no: '01',
+    name: '基本公式',
+    formula: '(x<sup>n</sup>)′ = n·x<sup>n−1</sup>',
+    example: '(x<sup>5</sup>)′ = 5x<sup>4</sup>',
+    note: '以及 e<sup>x</sup>、ln x、sin x、cos x 等基本函数的导数，是所有运算的原料。'
+  },
+  {
+    no: '02',
+    name: '线性法则',
+    formula: '(u ± v)′ = u′ ± v′',
+    example: '(3x<sup>2</sup> − 2x)′ = 6x − 2',
+    note: '加减可以拆开，常数可以提出来：多项式求导就是逐项加工再相加。'
+  },
+  {
+    no: '03',
+    name: '乘积法则',
+    formula: '(uv)′ = u′v + uv′',
+    example: '(x<sup>2</sup>e<sup>x</sup>)′ = e<sup>x</sup>(x<sup>2</sup> + 2x)',
+    note: '两项都要算，不能只算一半，更不能写成 u′v′。'
+  },
+  {
+    no: '04',
+    name: '商法则',
+    formula: '(u/v)′ = (u′v − uv′)/v<sup>2</sup>',
+    example: '((x+1)/(x−1))′ = −2/(x−1)<sup>2</sup>',
+    note: '分子有顺序，分母要平方——这是最容易记混的一条。'
+  },
+  {
+    no: '05',
+    name: '链式法则',
+    formula: 'y′<sub>x</sub> = f′(u)·u′(x)',
+    example: '(sin(3x<sup>2</sup>+1))′ = 6x·cos(3x<sup>2</sup>+1)',
+    note: '复合函数由外向内拆，外层求导之后乘上内层的导数。'
+  }
+];
+
+/* 供 Node 自测使用 */
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { LEVELS: LEVELS, RULES: RULES };
+}
+
+/* ---------- core ---------- */
+/* ==========================================================================
+   导数工坊 · 核心状态机（不依赖 DOM，可在 Node 中完整跑通）
+   --------------------------------------------------------------------------
+   用法：
+     var game = new Workshop(LEVELS);
+     game.open(0);
+     game.submitChoice(0);      // -> { ok, correctIndex, why, gain }
+     game.advance();            // -> { done }
+   ========================================================================== */
+
+(function (root) {
+  'use strict';
+
+  var BASE = 100;        // 每题基础分
+  var COMBO_STEP = 20;   // 每连击加 20，最多加 4 次
+  var COMBO_MAX = 4;
+
+  function starsFor(mistakes) {
+    if (mistakes <= 0) return 3;
+    if (mistakes === 1) return 2;
+    return 1;
+  }
+
+  function rankFor(stars) {
+    if (stars >= 15) return { title: '总工程师', note: '五道工序全满星，公式、乘积、商、链式、切线一条龙。' };
+    if (stars >= 13) return { title: '高级技师', note: '只差一点点，回炉补一关就是满分。' };
+    if (stars >= 10) return { title: '熟练工', note: '大部分法则已经稳了，重点补一下错得多的工序。' };
+    if (stars >= 6) return { title: '学徒', note: '基本公式开始上手，多做两遍会快很多。' };
+    return { title: '见习生', note: '先把第一关的六个公式背熟，后面会顺很多。' };
+  }
+
+  function Workshop(levels) {
+    this.levels = levels || [];
+    this.index = 0;
+    this.score = 0;
+    this.combo = 0;
+    this.results = [];          // [{ stars, score, mistakes }]
+    this.open(0);
+  }
+
+  /* 打开某一关：重置本关全部临时状态 */
+  Workshop.prototype.open = function (i) {
+    if (i < 0 || i >= this.levels.length) return false;
+    this.index = i;
+    this.level = this.levels[i];
+    this.step = 0;
+    this.mistakes = 0;
+    this.combo = 0;
+    this.levelScore = 0;
+    this.locked = false;
+    this.matched = {};
+    this.matchedCount = 0;
+    this.total = this.level.type === 'match' ? this.level.pairs.length : this.level.steps.length;
+    return true;
+  };
+
+  Workshop.prototype.current = function () {
+    if (this.level.type === 'match') return null;
+    return this.level.steps[this.step] || null;
+  };
+
+  Workshop.prototype.progress = function () {
+    var done = this.level.type === 'match' ? this.matchedCount : this.step;
+    return { done: done, total: this.total };
+  };
+
+  /* 答对时加分：连击越高，单题收益越高 */
+  Workshop.prototype.award = function () {
+    var gain = BASE + Math.min(this.combo, COMBO_MAX) * COMBO_STEP;
+    this.combo += 1;
+    this.score += gain;
+    this.levelScore += gain;
+    return gain;
+  };
+
+  /* 选择题作答 */
+  Workshop.prototype.submitChoice = function (choice) {
+    if (this.locked || this.level.type !== 'steps') return null;
+    var s = this.current();
+    if (!s) return null;
+
+    if (choice === s.correct) {
+      var gain = this.award();
+      this.locked = true;
+      return { ok: true, correctIndex: s.correct, why: s.why, gain: gain };
+    }
+
+    this.combo = 0;
+    this.mistakes += 1;
+    this.locked = true;
+    return { ok: false, correctIndex: s.correct, why: s.why, gain: 0 };
+  };
+
+  /* 配对作答：任意一对牌 */
+  Workshop.prototype.submitPair = function (leftId, rightId) {
+    if (this.level.type !== 'match') return null;
+    if (leftId === rightId) {
+      // 配对成功
+      if (this.matched[leftId]) return { ok: true, already: true, pair: null };
+      this.matched[leftId] = true;
+      this.matchedCount += 1;
+      var gain = this.award();
+      var pair = null;
+      for (var i = 0; i < this.level.pairs.length; i++) {
+        if (this.level.pairs[i].id === leftId) { pair = this.level.pairs[i]; break; }
+      }
+      return { ok: true, pair: pair, gain: gain, done: this.matchedCount === this.total };
+    }
+    this.combo = 0;
+    this.mistakes += 1;
+    return { ok: false, pair: null };
+  };
+
+  /* 进入下一题 / 结束本关 */
+  Workshop.prototype.advance = function () {
+    if (this.level.type !== 'steps') return { done: this.matchedCount === this.total };
+    if (this.step >= this.level.steps.length - 1) return { done: true };
+    this.step += 1;
+    this.locked = false;
+    return { done: false };
+  };
+
+  Workshop.prototype.finish = function () {
+    var stars = starsFor(this.mistakes);
+    var result = {
+      level: this.level.id,
+      stars: stars,
+      score: this.levelScore,
+      mistakes: this.mistakes
+    };
+    this.results[this.index] = result;
+    return result;
+  };
+
+  Workshop.prototype.totalStars = function () {
+    var n = 0;
+    for (var i = 0; i < this.results.length; i++) {
+      if (this.results[i]) n += this.results[i].stars;
+    }
+    return n;
+  };
+
+  var api = {
+    Workshop: Workshop,
+    starsFor: starsFor,
+    rankFor: rankFor,
+    BASE: BASE,
+    COMBO_STEP: COMBO_STEP
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.Workshop = Workshop;
+  root.DW = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ---------- game ---------- */
+/* ==========================================================================
+   导数工坊 · 页面交互与游戏渲染
+   依赖：assets/levels.js（LEVELS、RULES）、assets/core.js（Workshop）
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  var KEY = 'dw_progress_v1';
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var state = {
+    progress: null,
+    game: null,
+    sessionStart: 0,
+    pick: null,
+    builds: [],
+    timer: 0
+  };
+
+  /* ------------------------------------------------------------ 存档 */
+  function blankProgress() {
+    return { lv: {} };
+  }
+
+  function loadProgress() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return blankProgress();
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== 'object') return blankProgress();
+      if (!data.lv || typeof data.lv !== 'object') data.lv = {};
+      return data;
+    } catch (err) {
+      return blankProgress();
+    }
+  }
+
+  function saveProgress() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(state.progress));
+    } catch (err) {
+      /* 隐私模式下存不了，忽略即可，不影响游玩 */
+    }
+  }
+
+  function recOf(level) {
+    return state.progress.lv[level.id] || { stars: 0, best: 0, miss: 0 };
+  }
+
+  function totalStars() {
+    var sum = 0;
+    LEVELS.forEach(function (lv) { sum += recOf(lv).stars; });
+    return sum;
+  }
+
+  /* 已解锁关数：通关一关解锁下一关 */
+  function unlockedCount() {
+    var n = 1;
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (recOf(LEVELS[i]).stars > 0 && i === n - 1) n = i + 2;
+    }
+    return Math.min(n, LEVELS.length);
+  }
+
+  /* ------------------------------------------------------------ 首页渲染 */
+  function starMarkup(n, cls) {
+    var html = '';
+    for (var i = 0; i < 3; i++) {
+      html += '<span class="' + (i < n ? 'on' : '') + '">★</span>';
+    }
+    return html;
+  }
+
+  function renderRules() {
+    var grid = $('#ruleGrid');
+    if (!grid) return;
+    grid.innerHTML = RULES.map(function (r) {
+      return '' +
+        '<article class="rule">' +
+          '<p class="rule-no">法则 ' + r.no + '</p>' +
+          '<h3>' + r.name + '</h3>' +
+          '<p class="rule-formula">' + r.formula + '</p>' +
+          '<p class="rule-ex">例：' + r.example + '</p>' +
+          '<p class="rule-note">' + r.note + '</p>' +
+        '</article>';
+    }).join('');
+  }
+
+  function renderLevels() {
+    var grid = $('#levelGrid');
+    if (!grid) return;
+
+    var unlocked = unlockedCount();
+    grid.innerHTML = LEVELS.map(function (lv, i) {
+      var rec = recOf(lv);
+      var locked = i >= unlocked;
+      var cls = 'lv';
+      if (rec.stars > 0) cls += ' is-done';
+      if (locked) cls += ' is-locked';
+      if (!locked && rec.stars === 0) cls += ' is-current';
+
+      var btn = locked ? '通关上一关解锁' : (rec.stars > 0 ? '再练一次' : '开工');
+      return '' +
+        '<li class="' + cls + '">' +
+          '<p class="lv-no">' + lv.no + '</p>' +
+          '<h3 class="lv-name">' + lv.name + '</h3>' +
+          '<span class="lv-chip">' + lv.chip + ' · ' + lv.short + '</span>' +
+          '<p class="lv-goal">' + lv.goal + '</p>' +
+          '<p class="lv-stars" aria-label="' + rec.stars + ' 星">' + starMarkup(rec.stars) + '</p>' +
+          '<button class="lv-btn" type="button" data-level="' + i + '"' + (locked ? ' disabled' : '') + '>' + btn + '</button>' +
+        '</li>';
+    }).join('');
+
+    var stars = totalStars();
+    $('#mapStars').textContent = stars;
+    $('#mapBar').style.width = (stars / (LEVELS.length * 3) * 100) + '%';
+
+    $$('#levelGrid .lv-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        openGame(parseInt(btn.getAttribute('data-level'), 10));
+      });
+    });
+  }
+
+  function refreshHome() {
+    renderLevels();
+  }
+
+  /* ------------------------------------------------------------ 游戏壳 */
+  function openGame(index) {
+    if (index < 0 || index >= LEVELS.length) index = 0;
+    if (!state.sessionStart) state.sessionStart = Date.now();
+
+    state.game = new Workshop(LEVELS);
+    state.game.open(index);
+    state.game.score = 0;
+
+    document.body.classList.add('no-scroll');
+    $('#game').hidden = false;
+    $('#game').scrollTop = 0;
+
+    $('#gNo').textContent = LEVELS[index].no;
+    $('#gName').textContent = LEVELS[index].name;
+    $('#gChip').textContent = LEVELS[index].chip;
+
+    showPanel('pIntro');
+    renderIntro();
+    updateHud(true);
+    $('#iStart').focus({ preventScroll: true });
+  }
+
+  function closeGame() {
+    $('#game').hidden = true;
+    document.body.classList.remove('no-scroll');
+    state.game = null;
+    refreshHome();
+    var startBtn = $('.hero-cta [data-start]');
+    if (startBtn) startBtn.focus({ preventScroll: true });
+  }
+
+  function showPanel(id) {
+    ['pIntro', 'pPlay', 'pDone', 'pFinal'].forEach(function (p) {
+      var el = document.getElementById(p);
+      if (el) el.hidden = p !== id;
+    });
+    var g = $('#game');
+    if (g) g.scrollTop = 0;
+  }
+
+  function renderIntro() {
+    var lv = state.game.level;
+    $('#iKicker').textContent = '工序 ' + lv.no;
+    $('#iTitle').textContent = lv.name;
+    $('#iGoal').innerHTML = lv.goal;
+    $('#iBrief').innerHTML = lv.brief;
+    $('#iMission').textContent = lv.mission;
+    $('#iStart').textContent = '开工';
+  }
+
+  function updateHud(atStart) {
+    var g = state.game;
+    if (!g) return;
+    var p;
+    if (g.level.type === 'match') {
+      p = { done: atStart ? 0 : g.matchedCount, total: g.total };
+    } else {
+      p = { done: atStart ? 0 : Math.min(g.step + 1, g.total), total: g.total };
+    }
+    $('#gProg').textContent = p.done + '/' + p.total;
+    $('#gScore').textContent = g.score;
+    var mult = 1 + Math.min(g.combo, 4) * 0.2;
+    $('#gCombo').textContent = '×' + mult.toFixed(1);
+    $('#gBarFill').style.width = (p.done / p.total * 100) + '%';
+  }
+
+  /* ------------------------------------------------------------ 答题：选择题 */
+  function startLevel() {
+    var g = state.game;
+    state.builds = [];
+    showPanel('pPlay');
+    renderStep();
+  }
+
+  function renderStep() {
+    var g = state.game;
+    var lv = g.level;
+
+    $('#feedback').hidden = true;
+    $('#feedback').className = 'feedback';
+
+    if (lv.type === 'match') {
+      $('#options').hidden = true;
+      $('#match').hidden = false;
+      $('#build').hidden = true;
+      $('#qTag').textContent = '配对 · 共 ' + lv.pairs.length + ' 对';
+      $('#qBody').innerHTML = '左边是函数，右边是它的导数。' +
+        '<span class="q-note">先点一张左牌，再点一张右牌；配对了就会变绿。</span>';
+      renderMatch();
+    } else {
+      var s = g.current();
+      $('#match').hidden = true;
+      $('#options').hidden = false;
+      $('#qTag').textContent = s.tag;
+      $('#qBody').innerHTML = s.q;
+
+      $('#build').hidden = state.builds.length === 0;
+      renderBuild();
+
+      var box = $('#options');
+      box.innerHTML = s.options.map(function (opt, i) {
+        return '<button class="opt" type="button" data-opt="' + i + '">' +
+          '<span class="opt-key">' + 'ABCD'[i] + '</span>' +
+          '<span class="opt-txt">' + opt + '</span>' +
+          '</button>';
+      }).join('');
+
+      $$('#options .opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          answer(parseInt(btn.getAttribute('data-opt'), 10));
+        });
+      });
+    }
+    updateHud();
+  }
+
+  function renderBuild() {
+    var list = $('#buildList');
+    if (!list) return;
+    list.innerHTML = state.builds.map(function (b, i) {
+      return '<li class="' + (b.isSum ? 'is-sum' : '') + '">' +
+        '<span class="b-no">' + ['①', '②', '③', '④', '⑤', '⑥'][i] + '</span>' + b.text +
+        '</li>';
+    }).join('');
+  }
+
+  function answer(choice) {
+    var g = state.game;
+    if (!g || g.locked || g.level.type !== 'steps') return;
+
+    var res = g.submitChoice(choice);
+    if (!res) return;
+
+    var stepObj = g.current();
+    $$('#options .opt').forEach(function (btn, i) {
+      btn.disabled = true;
+      if (i === res.correctIndex) btn.classList.add('is-correct');
+      else if (i === choice) btn.classList.add('is-wrong');
+      else btn.classList.add('is-dim');
+    });
+
+    if (res.ok && stepObj.build) {
+      state.builds.push({ text: stepObj.build, isSum: !!stepObj.isSum });
+      $('#build').hidden = false;
+      renderBuild();
+    }
+
+    showFeedback(res);
+    updateHud();
+  }
+
+  function showFeedback(res) {
+    var g = state.game;
+    var fb = $('#feedback');
+    fb.hidden = false;
+    fb.className = 'feedback ' + (res.ok ? 'is-ok' : 'is-no');
+    $('#fbTitle').textContent = res.ok
+      ? '对了' + (res.gain ? '　+' + res.gain + ' 分' : '')
+      : '差一点　正确答案是 ' + 'ABCD'[res.correctIndex];
+    $('#fbWhy').innerHTML = res.why;
+
+    var isLast = g.step >= g.level.steps.length - 1;
+    $('#fbNext').textContent = isLast ? '看看工序卡' : '继续';
+  }
+
+  function nextStep() {
+    var g = state.game;
+    if (!g) return;
+    $('#feedback').hidden = true;
+    var r = g.advance();
+    if (r.done) {
+      finishLevel();
+      return;
+    }
+    renderStep();
+  }
+
+  /* ------------------------------------------------------------ 答题：配对 */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function renderMatch() {
+    var lv = state.game.level;
+    state.pick = null;
+
+    var left = $('#matchLeft');
+    var right = $('#matchRight');
+    left.innerHTML = lv.pairs.map(function (p) {
+      return '<button class="mcard" type="button" data-side="l" data-id="' + p.id + '">' + p.left + '</button>';
+    }).join('');
+
+    var rightOrder = shuffle(lv.pairs);
+    right.innerHTML = rightOrder.map(function (p) {
+      return '<button class="mcard" type="button" data-side="r" data-id="' + p.id + '">' + p.right + '</button>';
+    }).join('');
+
+    $('#matchMsg').hidden = true;
+    $('#matchMsg').className = 'match-msg';
+
+    $$('.mcard', $('#match')).forEach(function (card) {
+      card.addEventListener('click', function () {
+        onMatchClick(card);
+      });
+    });
+  }
+
+  function onMatchClick(card) {
+    var g = state.game;
+    if (!g || g.level.type !== 'match') return;
+    if (card.classList.contains('is-done')) return;
+
+    var side = card.getAttribute('data-side');
+    var id = card.getAttribute('data-id');
+
+    if (side === 'l') {
+      $$('#matchLeft .mcard').forEach(function (c) { c.classList.remove('is-pick'); });
+      card.classList.add('is-pick');
+      state.pick = id;
+      msg('已选中左边的 ' + card.textContent.trim() + '，现在点右边对应的导数。', '');
+      return;
+    }
+
+    if (!state.pick) {
+      msg('先点左边的一张函数卡，再来配右边。', 'no');
+      return;
+    }
+
+    var res = g.submitPair(state.pick, id);
+    var pickCard = $('#matchLeft .mcard[data-id="' + state.pick + '"]');
+
+    if (res.ok) {
+      if (pickCard) { pickCard.classList.remove('is-pick'); pickCard.classList.add('is-done'); }
+      card.classList.add('is-done');
+      state.pick = null;
+      msg('配对成功：' + (res.pair ? res.pair.rule : '') + (res.gain ? '　+' + res.gain + ' 分' : ''), 'ok');
+      updateHud();
+      if (res.done) {
+        clearTimeout(state.timer);
+        state.timer = setTimeout(finishLevel, 950);
+      }
+      return;
+    }
+
+    // 配错
+    card.classList.add('is-bad');
+    if (pickCard) pickCard.classList.add('is-bad');
+    setTimeout(function () {
+      card.classList.remove('is-bad');
+      if (pickCard) pickCard.classList.remove('is-bad');
+    }, 360);
+    if (pickCard) pickCard.classList.remove('is-pick');
+    state.pick = null;
+    msg('这一对不匹配。想一想：这个函数求导之后，会得到右边哪一个？', 'no');
+    updateHud();
+  }
+
+  function msg(text, kind) {
+    var el = $('#matchMsg');
+    el.hidden = false;
+    el.className = 'match-msg' + (kind === 'ok' ? ' is-ok' : kind === 'no' ? ' is-no' : '');
+    el.textContent = text;
+  }
+
+  /* ------------------------------------------------------------ 结算 */
+  function finishLevel() {
+    clearTimeout(state.timer);
+    var g = state.game;
+    if (!g) return;
+    var res = g.finish();
+    var lv = g.level;
+
+    var rec = recOf(lv);
+    rec.stars = Math.max(rec.stars, res.stars);
+    rec.best = Math.max(rec.best, res.score);
+    rec.miss = res.mistakes;
+    state.progress.lv[lv.id] = rec;
+    saveProgress();
+
+    $('#dKicker').textContent = '工序 ' + lv.no + ' 完成';
+    $('#dTitle').textContent = lv.name + ' · 完成';
+    $('#dStars').innerHTML = starMarkup(res.stars);
+    $('#dScore').textContent = res.score;
+    $('#dMiss').textContent = res.mistakes;
+    $('#dTotalStars').textContent = totalStars() + ' / ' + (LEVELS.length * 3);
+
+    $('#dCardTitle').textContent = lv.card.title;
+    $('#dCardItems').innerHTML = lv.card.items.map(function (it) { return '<li>' + it + '</li>'; }).join('');
+    $('#dCardTip').textContent = lv.card.tip;
+
+    var isLast = state.game.index >= LEVELS.length - 1;
+    var unlockedNext = LEVELS[state.game.index + 1];
+    $('#dNext').textContent = isLast
+      ? '查看通关成绩'
+      : '下一道工序：' + unlockedNext.name;
+
+    showPanel('pDone');
+    $('#dNext').focus({ preventScroll: true });
+    refreshHome();
+  }
+
+  function fmtTime(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m > 0 ? m + '′' + (r < 10 ? '0' : '') + r + '″' : r + '″';
+  }
+
+  function renderFinal() {
+    var stars = totalStars();
+    var rank = DW.rankFor(stars);
+    var score = 0, miss = 0;
+
+    LEVELS.forEach(function (lv) {
+      var rec = recOf(lv);
+      score += rec.best;
+      miss += rec.miss;
+    });
+
+    $('#fRank').textContent = rank.title;
+    $('#fNote').textContent = rank.note;
+    $('#fStars').textContent = stars + ' / ' + (LEVELS.length * 3);
+    $('#fScore').textContent = score;
+    $('#fMiss').textContent = miss;
+    $('#fTime').textContent = fmtTime(Date.now() - (state.sessionStart || Date.now()));
+
+    $('#fLevels').innerHTML = LEVELS.map(function (lv) {
+      var rec = recOf(lv);
+      return '<div class="f-lv">' +
+        '<b>' + lv.no + ' ' + lv.name + '</b>' +
+        '<span>' + starMarkup(rec.stars) + '</span>' +
+        '<em>' + (rec.best || 0) + ' 分</em>' +
+        '</div>';
+    }).join('');
+
+    showPanel('pFinal');
+    refreshHome();
+  }
+
+  /* ------------------------------------------------------------ 事件绑定 */
+  function bind() {
+    $$('[data-start]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openGame(firstUnfinished());
+      });
+    });
+
+    $$('[data-reset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!window.confirm('确定要清空全部闯关进度和星级吗？')) return;
+        state.progress = blankProgress();
+        saveProgress();
+        refreshHome();
+      });
+    });
+
+    $('#gExit').addEventListener('click', closeGame);
+    $('#iStart').addEventListener('click', startLevel);
+    $('#fbNext').addEventListener('click', nextStep);
+    $('#fBack').addEventListener('click', closeGame);
+    $('#fAgain').addEventListener('click', function () {
+      openGame(0);
+    });
+
+    $('#dNext').addEventListener('click', function () {
+      var g = state.game;
+      if (!g) return;
+      if (g.index >= LEVELS.length - 1) {
+        renderFinal();
+        return;
+      }
+      openGame(g.index + 1);
+    });
+
+    /* 键盘：1–4 选答案，回车继续，Esc 退出 */
+    document.addEventListener('keydown', function (e) {
+      if ($('#game').hidden) return;
+
+      if (e.key === 'Escape') {
+        closeGame();
+        return;
+      }
+
+      var tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      var playVisible = !$('#pPlay').hidden;
+      var fbVisible = !$('#feedback').hidden;
+
+      if (playVisible) {
+        var g = state.game;
+        if (g && g.level.type === 'steps' && !g.locked) {
+          var n = parseInt(e.key, 10);
+          if (n >= 1 && n <= 4) {
+            var opt = $('#options .opt[data-opt="' + (n - 1) + '"]');
+            if (opt) { e.preventDefault(); answer(n - 1); }
+            return;
+          }
+        }
+        if (fbVisible && (e.key === 'Enter' || e.key === ' ')) {
+          if (tag === 'BUTTON') return;      // 让按钮自己处理回车
+          e.preventDefault();
+          nextStep();
+        }
+      }
+    });
+  }
+
+  function firstUnfinished() {
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (recOf(LEVELS[i]).stars === 0) return i;
+    }
+    return 0;
+  }
+
+  /* ------------------------------------------------------------ 启动 */
+  function boot() {
+    state.progress = loadProgress();
+    renderRules();
+    refreshHome();
+    bind();
+
+    var year = $('#year');
+    if (year) year.textContent = String(new Date().getFullYear());
+
+    /* 课堂跳关：?level=3 */
+    var m = /[?&]level=(\d+)/.exec(window.location.search);
+    if (m) {
+      var idx = parseInt(m[1], 10) - 1;
+      if (idx >= 0 && idx < LEVELS.length) openGame(idx);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
+</script>
+</body>
+</html>
